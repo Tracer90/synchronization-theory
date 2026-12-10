@@ -1,5 +1,5 @@
 # NOESIS / IAC Roadmap
-**Version:** 0.1  
+**Version:** 0.2  
 **Updated:** 2026-12-10  
 **Status:** Research plan; not a claim that milestones are complete.
 
@@ -10,6 +10,34 @@ Develop an adaptive cognitive system that distinguishes evidence from interpreta
 `OBSERVE → FILTER → MODEL → COMPARE → VERIFY → UPDATE → SYNCHRONIZE`
 
 The cycle must be allowed to stop, request more information, or return `OUT_OF_SCOPE` when evidence is insufficient.
+
+## Central research direction: reconstruct structure from observations
+The project began with composition of existing modules and bridges rather than rebuilding every mechanism from scratch. Extend that engineering strategy to cognitive research: use suitable existing methods to reconstruct a compact model of a complex system from observable signals, links, history, and constraints.
+
+“Decoding thought” is a metaphor for reconstructing observable patterns and dependencies—not direct access to private or hidden mental states. For AI, assess behavior from inputs, outputs, controlled perturbations, and available system evidence; do not infer internal reasoning solely from fluent explanations.
+
+**Core hypothesis:** a compact model reconstructed from limited observations can explain relevant prior observations and predict held-out outcomes better than a descriptive summary alone, when supported by appropriate tools, provenance, uncertainty handling, and independent verification.
+
+This remains a hypothesis. The project is broad and assembled from observations and existing ideas; it is not a proven universal theory. Keep separate:
+- user-reported observations;
+- interpretations and candidate mechanisms;
+- established external results;
+- results demonstrated by reproducible project tests.
+
+## Scale, compression, and reconstruction
+A system may have a simpler effective description at one scale while deeper analysis reveals more detail and resource demands. This relationship need not be monotonic or universal. Compression is useful only if it preserves important invariants, scope, exceptions, uncertainty, and a route back to source evidence.
+
+Evaluate compression by what can be recovered, not by shortness or fluency alone. Track omitted details, false additions, overgeneralization, compute/latency cost, and whether the model predicts new cases.
+
+## Associative and structured memory
+Human trigger-based associative recall is a valuable source of retrieval cues, but can be incomplete or context-dependent. NOESIS should investigate a complementary structured layer:
+1. retrieve by trigger, semantic similarity, or related concept;
+2. reconstruct links among observations, hypotheses, evidence, prior tests, and contradictions;
+3. compare the reconstruction with original records and current evidence;
+4. update status, temporal validity, and revision history;
+5. abstain or mark `OUT_OF_SCOPE` when the source is missing or ambiguity remains.
+
+Memory records should preserve provenance, date/context, claim status, confidence/uncertainty, scope, exceptions, supporting and contradicting evidence, superseded versions, and next verification step. Never present reconstructed details as source facts unless they can be traced.
 
 ## Roadmap
 
@@ -25,6 +53,7 @@ The cycle must be allowed to stop, request more information, or return `OUT_OF_S
 - Record observation, context, interpretation, epistemic status, evidence, counterevidence, next test, and revision history.
 - Version invariants and specify their scope and conditions of validity.
 - Preserve superseded claims as historical records rather than silently deleting them.
+- Prevent repeated rediscovery by linking new claims to existing chats, algorithms, and repository records before creating new entries.
 
 **Exit criterion:** a reader can trace why a conclusion changed and what evidence caused the change.
 
@@ -56,7 +85,7 @@ Compare, where practical:
 - human + independently prompted multiple AIs;
 - human + AI with a structured evidence and revision log.
 
-Measure task quality, problem formulation, error detection, calibration, and transfer to new tasks without AI. Separate perceived improvement from measured improvement.
+Measure task quality, problem formulation, error detection, calibration, and transfer to new tasks without AI. Separate perceived improvement from measured improvement. Treat reported interpersonal changes as observations; do not assume causality without controls.
 
 **Exit criterion:** evidence for or against the hypothesis that structured dialogue improves human and joint reasoning.
 
@@ -100,6 +129,8 @@ Known synthetic errors should be labelled in evaluation datasets. For unlabelled
 6. Do not equate elegant theory with demonstrated performance.
 7. Do not treat anecdotal psychological effects as clinical evidence.
 8. Change the system when evidence contradicts its assumptions.
+9. Reuse existing methods when appropriate, but test the interfaces and the composed system.
+10. Distinguish observed behavioral patterns from claims about hidden internal thought.
 
 ## Immediate sprint
 1. Audit `Tracer90/synchronization-theory` and locate the current IAC implementation and relevant history.
@@ -108,6 +139,7 @@ Known synthetic errors should be labelled in evaluation datasets. For unlabelled
 4. Build a versioned register of hypotheses, errors, and candidate invariants.
 5. Choose a small set of hypotheses and predefine controls and success metrics.
 6. Create a small evaluation set before modifying core code.
+7. Compare raw-context, ordinary-summary, and provenance-aware structured-memory conditions on held-out reconstruction questions.
 
 ## Success criterion
-Progress means a reproducible improvement in distinguishing evidence from speculation, detecting errors, preserving uncertainty, transferring validated patterns to new tasks, and improving decisions against a baseline—not merely a larger or more coherent theory.
+Progress means a reproducible improvement in distinguishing evidence from speculation, detecting errors, preserving uncertainty, reconstructing source-grounded context, transferring validated patterns to new tasks, and improving decisions against a baseline—not merely a larger or more coherent theory.
